@@ -134,10 +134,11 @@ class AdminAuthorizationTest extends TestCase
 
         $this->actingAs($user)->get(route('admin.dashboard'))
             ->assertInertia(fn (Assert $page) => $page
-                ->has('adminNavigation', 8)
+                ->has('adminNavigation', 9)
                 ->where('adminNavigation.0.route', 'admin.dashboard')
                 ->where('adminNavigation.1', ['key' => 'leagues', 'label' => 'Leagues', 'route' => 'admin.leagues.index'])
-                ->where('adminNavigation.7', ['key' => 'settings', 'label' => 'Settings', 'route' => null])
+                ->where('adminNavigation.2', ['key' => 'seasons', 'label' => 'Seasons', 'route' => 'admin.seasons.index'])
+                ->where('adminNavigation.8', ['key' => 'settings', 'label' => 'Settings', 'route' => null])
                 ->where('appVersion', null));
     }
 

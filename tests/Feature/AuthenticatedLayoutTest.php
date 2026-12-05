@@ -30,7 +30,7 @@ class AuthenticatedLayoutTest extends TestCase
                 ->component($component)
                 ->where('auth.user.id', $user->id)
                 ->where('auth.canAccessAdmin', $canAccessAdmin)
-                ->has('adminNavigation', $canAccessAdmin ? 8 : 0));
+                ->has('adminNavigation', $canAccessAdmin ? 9 : 0));
 
         $this->assertSame([$role], $user->fresh()->getRoleNames()->all());
     }

@@ -53,6 +53,7 @@ class HandleInertiaRequests extends Middleware
         $items = [
             ['key' => 'dashboard', 'label' => 'Dashboard', 'route' => 'admin.dashboard', 'ability' => 'access admin'],
             ['key' => 'leagues', 'label' => 'Leagues', 'route' => 'admin.leagues.index', 'ability' => 'view leagues'],
+            ['key' => 'seasons', 'label' => 'Seasons', 'route' => 'admin.seasons.index', 'ability' => 'view leagues'],
             ['key' => 'teams', 'label' => 'Teams', 'route' => 'admin.teams.index', 'ability' => 'view teams'],
             ['key' => 'players', 'label' => 'Players', 'route' => 'admin.players.index', 'ability' => 'view players'],
             ['key' => 'games', 'label' => 'Games', 'route' => 'admin.games.index', 'ability' => 'view games'],
