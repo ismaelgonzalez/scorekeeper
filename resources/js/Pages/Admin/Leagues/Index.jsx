@@ -1,4 +1,5 @@
 import DangerButton from "@/Components/DangerButton";
+import InputError from "@/Components/InputError";
 import InputLabel from "@/Components/InputLabel";
 import Modal from "@/Components/Modal";
 import PrimaryButton from "@/Components/PrimaryButton";
@@ -27,7 +28,7 @@ export default function LeagueIndex({
     success,
 }) {
     const [pendingDeletion, setPendingDeletion] = useState(null);
-    const { delete: deleteLeague, processing } = useForm({});
+    const { delete: deleteLeague, processing, errors, clearErrors } = useForm({});
     const indexUrl = route("admin.leagues.index");
 
     function filterLeagues(event) {
@@ -43,11 +44,16 @@ export default function LeagueIndex({
         });
     }
 
+    function closeDeletionDialog() {
+        setPendingDeletion(null);
+        clearErrors();
+    }
+
     function confirmDeletion(event) {
         event.preventDefault();
 
         deleteLeague(route("admin.leagues.destroy", pendingDeletion.id), {
-            onSuccess: () => setPendingDeletion(null),
+            onSuccess: closeDeletionDialog,
         });
     }
 
@@ -152,14 +158,12 @@ export default function LeagueIndex({
                                         >
                                             Created date
                                         </th>
-                                        {(can.edit || can.delete) && (
-                                            <th
-                                                scope="col"
-                                                className="px-4 py-3 text-right font-medium"
-                                            >
-                                                Actions
-                                            </th>
-                                        )}
+                                        <th
+                                            scope="col"
+                                            className="px-4 py-3 text-right font-medium"
+                                        >
+                                            Actions
+                                        </th>
                                     </tr>
                                 </thead>
                                 <tbody className="divide-y divide-admin-border">
@@ -193,38 +197,43 @@ export default function LeagueIndex({
                                                     "—"
                                                 )}
                                             </td>
-                                            {(can.edit || can.delete) && (
-                                                <td className="px-4 py-3">
-                                                    <div className="flex justify-end gap-4">
-                                                        {can.edit && (
-                                                            <Link
-                                                                href={route(
-                                                                    "admin.leagues.edit",
-                                                                    league.id,
-                                                                )}
-                                                                aria-label={`Edit ${league.name}`}
-                                                                className="text-admin-accent hover:underline"
-                                                            >
-                                                                Edit
-                                                            </Link>
-                                                        )}
-                                                        {can.delete && (
-                                                            <button
-                                                                type="button"
-                                                                onClick={() =>
-                                                                    setPendingDeletion(
-                                                                        league,
-                                                                    )
-                                                                }
-                                                                aria-label={`Delete ${league.name}`}
-                                                                className="text-admin-danger hover:underline"
-                                                            >
-                                                                Delete
-                                                            </button>
-                                                        )}
-                                                    </div>
-                                                </td>
-                                            )}
+                                            <td className="px-4 py-3">
+                                                <div className="flex justify-end gap-4">
+                                                    <Link
+                                                        href={route("admin.seasons.index", { league_id: league.id })}
+                                                        aria-label={`View seasons for ${league.name}`}
+                                                        className="text-admin-accent hover:underline"
+                                                    >
+                                                        Seasons
+                                                    </Link>
+                                                    {can.edit && (
+                                                        <Link
+                                                            href={route(
+                                                                "admin.leagues.edit",
+                                                                league.id,
+                                                            )}
+                                                            aria-label={`Edit ${league.name}`}
+                                                            className="text-admin-accent hover:underline"
+                                                        >
+                                                            Edit
+                                                        </Link>
+                                                    )}
+                                                    {can.delete && (
+                                                        <button
+                                                            type="button"
+                                                            onClick={() =>
+                                                                setPendingDeletion(
+                                                                    league,
+                                                                )
+                                                            }
+                                                            aria-label={`Delete ${league.name}`}
+                                                            className="text-admin-danger hover:underline"
+                                                        >
+                                                            Delete
+                                                        </button>
+                                                    )}
+                                                </div>
+                                            </td>
                                         </tr>
                                     ))}
                                 </tbody>
@@ -271,7 +280,7 @@ export default function LeagueIndex({
 
             <Modal
                 show={Boolean(pendingDeletion)}
-                onClose={() => setPendingDeletion(null)}
+                onClose={closeDeletionDialog}
                 closeable={!processing}
                 maxWidth="md"
                 className="app-theme"
@@ -283,9 +292,10 @@ export default function LeagueIndex({
                     <p className="wrap-anywhere text-sm text-admin-muted">
                         Delete {pendingDeletion?.name} from the league list?
                     </p>
+                    <InputError role="alert" message={errors.league} />
                     <div className="flex flex-wrap justify-end gap-3">
                         <SecondaryButton
-                            onClick={() => setPendingDeletion(null)}
+                            onClick={closeDeletionDialog}
                             disabled={processing}
                             data-autofocus
                         >

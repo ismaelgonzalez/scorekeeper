@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Admin;
 
+use App\Actions\ManageSeason;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\StoreLeagueRequest;
 use App\Http\Requests\UpdateLeagueRequest;
@@ -96,9 +97,9 @@ class LeagueController extends Controller
         return to_route('admin.leagues.index')->with('success', 'League updated.');
     }
 
-    public function destroy(League $league): RedirectResponse
+    public function destroy(League $league, ManageSeason $seasons): RedirectResponse
     {
-        $league->delete();
+        $seasons->deleteLeague($league);
 
         return to_route('admin.leagues.index')->with('success', 'League deleted.');
     }

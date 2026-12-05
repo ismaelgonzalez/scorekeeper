@@ -17,6 +17,7 @@ class DatabaseSeeder extends Seeder
         $this->call([
             RolesAndPermissionsSeeder::class,
             LeagueSeeder::class,
+            SeasonSeeder::class,
         ]);
     }
 }

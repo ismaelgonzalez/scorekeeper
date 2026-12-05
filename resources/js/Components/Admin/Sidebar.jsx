@@ -3,7 +3,7 @@ import { Dialog, DialogBackdrop, DialogPanel, DialogTitle } from '@headlessui/re
 import { usePage } from '@inertiajs/react';
 import { BarChart3, CalendarDays, LayoutDashboard, MapPin, Settings, Shield, Trophy, UserRound, Users, UsersRound, X } from 'lucide-react';
 
-const icons = { dashboard: LayoutDashboard, profile: UserRound, leagues: Trophy, teams: Users, players: UsersRound, games: CalendarDays, venues: MapPin, statistics: BarChart3, settings: Settings };
+const icons = { dashboard: LayoutDashboard, profile: UserRound, leagues: Trophy, seasons: CalendarDays, teams: Users, players: UsersRound, games: CalendarDays, venues: MapPin, statistics: BarChart3, settings: Settings };
 
 export default function Sidebar({ collapsed, mobileOpen, onClose }) {
     const { adminNavigation = [] } = usePage().props;
