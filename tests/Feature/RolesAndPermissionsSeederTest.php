@@ -19,8 +19,8 @@ class RolesAndPermissionsSeederTest extends TestCase
         $this->seed(RolesAndPermissionsSeeder::class);
 
         $this->assertDatabaseCount('roles', 5);
-        $this->assertDatabaseCount('permissions', 5);
-        $this->assertDatabaseCount('role_has_permissions', 7);
+        $this->assertDatabaseCount('permissions', 9);
+        $this->assertDatabaseCount('role_has_permissions', 11);
         $this->assertDatabaseCount('users', 0);
         foreach (['Super Admin', 'League Admin', 'Team Manager', 'Scorekeeper', 'User'] as $name) {
             $this->assertDatabaseHas('roles', ['name' => $name, 'guard_name' => 'web']);

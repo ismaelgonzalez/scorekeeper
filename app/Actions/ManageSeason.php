@@ -71,6 +71,12 @@ class ManageSeason
                 ]);
             }
 
+            if ($league->teams()->exists()) {
+                throw ValidationException::withMessages([
+                    'league' => 'Delete this league’s teams before deleting the league.',
+                ]);
+            }
+
             $league->delete();
         });
     }

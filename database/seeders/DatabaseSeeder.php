@@ -18,6 +18,7 @@ class DatabaseSeeder extends Seeder
             RolesAndPermissionsSeeder::class,
             LeagueSeeder::class,
             SeasonSeeder::class,
+            TeamSeeder::class,
         ]);
     }
 }

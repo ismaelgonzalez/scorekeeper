@@ -3,6 +3,7 @@
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\LeagueController;
 use App\Http\Controllers\Admin\SeasonController;
+use App\Http\Controllers\Admin\TeamController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', DashboardController::class)->name('dashboard');
@@ -31,3 +32,10 @@ Route::middleware('can:view leagues')->group(function () {
         ->middlewareFor('edit', 'can:edit leagues')
         ->middlewareFor('destroy', 'can:delete leagues');
 });
+
+Route::resource('teams', TeamController::class)
+    ->except('show')
+    ->middleware('can:view teams')
+    ->middlewareFor('create', 'can:create teams')
+    ->middlewareFor('edit', 'can:edit teams')
+    ->middlewareFor('destroy', 'can:delete teams');

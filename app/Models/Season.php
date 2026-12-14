@@ -7,6 +7,7 @@ use Database\Factories\SeasonFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Season extends Model
@@ -33,6 +34,11 @@ class Season extends Model
             'end_date' => 'immutable_date:Y-m-d',
             'status' => SeasonStatus::class,
         ];
+    }
+
+    public function teams(): BelongsToMany
+    {
+        return $this->belongsToMany(Team::class)->using(SeasonTeam::class)->withTimestamps();
     }
 
     public function league(): BelongsTo
