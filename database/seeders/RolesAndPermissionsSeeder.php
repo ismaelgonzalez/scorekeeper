@@ -14,9 +14,12 @@ class RolesAndPermissionsSeeder extends Seeder
         $permissionRegistrar->forgetCachedPermissions();
 
         $permission = Permission::findOrCreate('access admin', 'web');
-        $leaguePermissions = array_map(
+        $managementPermissions = array_map(
             fn (string $ability): Permission => Permission::findOrCreate($ability, 'web'),
-            ['view leagues', 'create leagues', 'edit leagues', 'delete leagues'],
+            [
+                'view leagues', 'create leagues', 'edit leagues', 'delete leagues',
+                'view teams', 'create teams', 'edit teams', 'delete teams',
+            ],
         );
 
         $permissionRegistrar->forgetCachedPermissions();
@@ -29,7 +32,7 @@ class RolesAndPermissionsSeeder extends Seeder
             }
 
             if ($roleName === 'League Admin') {
-                $role->givePermissionTo($leaguePermissions);
+                $role->givePermissionTo($managementPermissions);
             }
         }
 

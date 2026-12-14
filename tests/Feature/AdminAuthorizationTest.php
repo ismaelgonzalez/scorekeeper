@@ -5,8 +5,6 @@ namespace Tests\Feature;
 use App\Models\User;
 use Database\Seeders\RolesAndPermissionsSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Illuminate\Support\Facades\Gate;
-use Illuminate\Support\Facades\Route;
 use Inertia\Testing\AssertableInertia as Assert;
 use PHPUnit\Framework\Attributes\TestWith;
 use Tests\TestCase;
@@ -138,6 +136,7 @@ class AdminAuthorizationTest extends TestCase
                 ->where('adminNavigation.0.route', 'admin.dashboard')
                 ->where('adminNavigation.1', ['key' => 'leagues', 'label' => 'Leagues', 'route' => 'admin.leagues.index'])
                 ->where('adminNavigation.2', ['key' => 'seasons', 'label' => 'Seasons', 'route' => 'admin.seasons.index'])
+                ->where('adminNavigation.3', ['key' => 'teams', 'label' => 'Teams', 'route' => 'admin.teams.index'])
                 ->where('adminNavigation.8', ['key' => 'settings', 'label' => 'Settings', 'route' => null])
                 ->where('appVersion', null));
     }
@@ -157,11 +156,9 @@ class AdminAuthorizationTest extends TestCase
         $this->seed(RolesAndPermissionsSeeder::class);
         $user = User::factory()->create();
         $user->assignRole('League Admin');
-        Route::get('/admin/teams', fn (): string => 'Teams')
-            ->middleware(['web', 'auth', 'can:access admin', 'can:view teams'])
-            ->name('admin.teams.index');
-        Route::getRoutes()->refreshNameLookups();
-        Gate::define('view teams', fn (User $user): bool => $allowed);
+        if (! $allowed) {
+            $user->roles->first()->revokePermissionTo('view teams');
+        }
 
         $this->actingAs($user)->get(route('admin.dashboard'))
             ->assertInertia(fn (Assert $page) => $page

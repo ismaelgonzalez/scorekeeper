@@ -31,6 +31,11 @@ class League extends Model
         return $this->belongsTo(User::class, 'created_by');
     }
 
+    public function teams(): HasMany
+    {
+        return $this->hasMany(Team::class);
+    }
+
     public function seasons(): HasMany
     {
         return $this->hasMany(Season::class);
